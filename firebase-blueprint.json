@@ -1,0 +1,126 @@
+{
+  "entities": {
+    "StudioSettings": {
+      "title": "StudioSettings",
+      "description": "Public studio contact and operational configuration.",
+      "type": "object",
+      "properties": {
+        "businessName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "email": { "type": "string", "format": "email", "maxLength": 120 },
+        "whatsapp": { "type": "string", "maxLength": 32 },
+        "location": { "type": "string", "maxLength": 120 },
+        "hours": { "type": "string", "maxLength": 120 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessName", "email", "whatsapp", "location", "hours", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile with isolated PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["client", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Public gallery project record with price and masked URL.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "category": { "type": "string", "enum": ["Restaurant", "Hotel", "E-commerce", "Business", "Cyberpunk & AI"] },
+        "priceLabel": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "summary": { "type": "string", "minLength": 10, "maxLength": 600 },
+        "maskedUrl": { "type": "string", "minLength": 4, "maxLength": 120 },
+        "imagePath": { "type": "string", "maxLength": 300 },
+        "features": { "type": "array", "description": "Up to 8 concise feature strings." },
+        "isDemo": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "title", "category", "priceLabel", "summary", "maskedUrl", "features", "isDemo", "published", "ownerId", "createdAt", "updatedAt"]
+    },
+    "ProjectPrivate": {
+      "title": "ProjectPrivate",
+      "description": "Admin-only private project details containing the unmasked live URL.",
+      "type": "object",
+      "properties": {
+        "realUrl": { "type": "string", "minLength": 8, "maxLength": 300 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["realUrl", "updatedAt"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Validated client contact and project quotation enquiry.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "businessType": { "type": "string", "maxLength": 80 },
+        "packageSelected": { "type": "string", "maxLength": 60 },
+        "projectSlug": { "type": "string", "maxLength": 80 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["new", "reviewed", "quoted", "archived"] },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "message", "status", "userId", "createdAt", "updatedAt"]
+    },
+    "AgentLog": {
+      "title": "AgentLog",
+      "description": "Persisted AI agent operational audit and diagnostic report.",
+      "type": "object",
+      "properties": {
+        "agentId": { "type": "string", "enum": ["aretha", "vex", "nova", "kairo"] },
+        "prompt": { "type": "string", "minLength": 2, "maxLength": 1000 },
+        "targetUrl": { "type": "string", "maxLength": 300 },
+        "summary": { "type": "string", "minLength": 2, "maxLength": 4000 },
+        "modelUsed": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["completed", "warning", "critical"] },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["agentId", "prompt", "summary", "modelUsed", "status", "userId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StudioSettings" },
+      "description": "Public studio settings and connection health check document."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user account records isolated by owner UID or admin."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Public gallery projects with price and masked URL."
+    },
+    "/projects/{projectId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/ProjectPrivate" },
+      "description": "Admin-only private unmasked URL storage for built websites."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Client enquiries submitted from the contact form."
+    },
+    "/agentLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AgentLog" },
+      "description": "AI agent security and diagnostics execution logs."
+    }
+  }
+}

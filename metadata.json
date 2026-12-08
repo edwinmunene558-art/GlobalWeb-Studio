@@ -1,0 +1,6 @@
+{
+  "name": "GlobalWeb Studio",
+  "description": "Digital Experiences. Business Growth. Professional website design, ecommerce solutions, interactive project gallery, and AI operations agents.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
