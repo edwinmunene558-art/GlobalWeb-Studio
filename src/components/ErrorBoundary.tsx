@@ -18,17 +18,8 @@ export class ErrorBoundary extends Component<Props, State> {
 
   public static getDerivedStateFromError(error: Error): State {
     let cleanMessage = 'An unexpected issue interrupted this view. Please reload to continue.';
-    try {
-      const parsed = JSON.parse(error.message) as { error?: string; operationType?: string };
-      if (parsed && parsed.error) {
-        cleanMessage = parsed.error.includes('Missing or insufficient permissions')
-          ? 'You do not have permission for that workspace action. Verify your signed-in account and try again.'
-          : parsed.error;
-      }
-    } catch {
-      if (error.message && error.message.length < 180) {
-        cleanMessage = error.message;
-      }
+    if (error.message && error.message.length > 0 && error.message.length < 180) {
+      cleanMessage = error.message;
     }
     return { hasError: true, message: cleanMessage };
   }

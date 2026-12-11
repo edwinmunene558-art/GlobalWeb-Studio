@@ -8,3 +8,4 @@ coverage/
 !.env.example
 .admin-passcode.json
 .studio-store.json
+dev-dist/

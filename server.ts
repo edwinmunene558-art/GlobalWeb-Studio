@@ -458,11 +458,7 @@ async function startServer() {
           styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
           fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
           imgSrc: ["'self'", 'data:', 'blob:', 'https:'],
-          connectSrc: [
-            "'self'",
-            'https://*.googleapis.com',
-            'https://firestore.googleapis.com',
-          ],
+          connectSrc: ["'self'"],
           workerSrc: ["'self'", 'blob:'],
           manifestSrc: ["'self'"],
           frameAncestors: [

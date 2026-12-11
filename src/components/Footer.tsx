@@ -145,8 +145,9 @@ export function Footer({ studioSettings, onNavigate }: FooterProps) {
                     deliver agreed website services.
                   </p>
                   <p>
-                    Client project enquiries and account records are protected with verified-access
-                    security rules and never sold or shared with third-party marketers.
+                    Client project enquiries are protected with server-side validation, spam
+                    filtering, and password-protected studio access, and are never sold or shared
+                    with third-party marketers.
                   </p>
                 </>
               ) : (
